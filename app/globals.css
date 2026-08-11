@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --paper: #f4f2ed;
+    --paper-bright: #faf9f6;
+    --char: #141312;
+    --char-900: #0b0b0a;
+    --rust: #be4e27;
+    --saffron: #e0913a;
+    --hair: rgba(20, 19, 18, 0.14);
+  }
+
+  * {
+    border-color: var(--hair);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--char);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    /* Oversized display type needs tight, deliberate spacing. */
+    font-feature-settings: "ss01", "cv01";
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--rust);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--rust);
+    color: var(--paper-bright);
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-shell px-5 sm:px-8 lg:px-14;
+  }
+
+  /* Monospace micro-label — the recurring wayfinding device of this design. */
+  .label {
+    @apply font-mono text-[0.625rem] uppercase tracking-label text-char-500 sm:text-[0.6875rem];
+  }
+
+  .display {
+    @apply font-display font-extrabold uppercase;
+  }
+
+  .prose-body {
+    @apply font-sans text-[0.975rem] leading-[1.75] text-char-600 sm:text-[1.0625rem];
+  }
+
+  /* Horizontal scrollers: hide the native bar, keep the interaction. */
+  .rail {
+    @apply flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .rail::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer utilities {
+  .text-stroke {
+    -webkit-text-stroke: 1px var(--char);
+    color: transparent;
+  }
+  .text-stroke-paper {
+    -webkit-text-stroke: 1px rgba(244, 242, 237, 0.55);
+    color: transparent;
+  }
+
+  .grain {
+    background-image: radial-gradient(
+      rgba(20, 19, 18, 0.055) 0.8px,
+      transparent 0.8px
+    );
+    background-size: 4px 4px;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
