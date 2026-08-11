@@ -85,7 +85,7 @@ export default function Locations() {
                   href={mapsUrl(b.mapQuery)}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="mt-6 inline-flex items-center gap-2 font-mono text-[0.625rem] uppercase tracking-label text-char transition-colors hover:text-rust"
+                  className="mt-4 inline-flex min-h-[44px] items-center gap-2 font-mono text-[0.625rem] uppercase tracking-label text-char transition-colors hover:text-rust"
                 >
                   Open in Google Maps
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

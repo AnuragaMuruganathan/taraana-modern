@@ -108,7 +108,10 @@ export default function Hero() {
               Taraana Academy of Kathak
             </motion.p>
 
-            <h1 id="hero-heading" className="display text-mega text-char">
+            <h1
+              id="hero-heading"
+              className="display text-megaSm text-char lg:text-mega"
+            >
               {["Where", "tradition", "finds"].map((word, i) => (
                 <span key={word} className="block overflow-hidden pb-[0.04em]">
                   <motion.span

@@ -65,11 +65,18 @@ export default function Story() {
           className="mt-14 grid grid-cols-2 gap-x-8 gap-y-8 border-t border-char/15 pt-8 lg:grid-cols-4"
         >
           {FACTS.map((f) => (
-            <RiseItem as="li" key={f.k}>
+            // `min-w-0`: grid tracks default to `min-width: auto`, so a value
+            // wider than its column would widen the whole grid instead.
+            <RiseItem as="li" key={f.k} className="min-w-0">
               <p className="font-mono text-[0.625rem] uppercase tracking-label text-char-400">
                 {f.k}
               </p>
-              <p className="display mt-3 text-[1.15rem] leading-tight text-char sm:text-[1.4rem] lg:text-[1.6rem]">
+              {/*
+                Sentence case, not the uppercase `display` class: at 320px a
+                two-column track is ~124px and uppercase Syne needs ~170px for
+                "Chennai" alone.
+              */}
+              <p className="mt-3 font-display text-[1.15rem] font-extrabold leading-tight tracking-[-0.02em] text-char sm:text-[1.4rem] lg:text-[1.6rem]">
                 {f.v}
               </p>
             </RiseItem>

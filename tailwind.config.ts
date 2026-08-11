@@ -62,12 +62,28 @@ const config: Config = {
          * Sized so the charcoal lines stop short of the photograph and only
          * the rust accent line grazes it — the overlap stays a deliberate
          * device rather than a legibility problem.
+         *
+         * Used from `lg` up only. Below that the well is the full shell width
+         * (viewport − 40px), a much tighter fraction than 8/12, so the hero
+         * pairs this with `megaSm` — see the note there.
          */
         mega: ["clamp(2rem, 5.8vw, 5.7rem)", { lineHeight: "0.88", letterSpacing: "-0.03em" }],
-        // Section headings, in an 8-column well. Widest word: "conversation".
-        giant: ["clamp(1.75rem, 5vw, 4.8rem)", { lineHeight: "0.94", letterSpacing: "-0.025em" }],
-        // Feature panels, in a 6-column well. Widest word: "footwork".
-        huge: ["clamp(2rem, 4vw, 4rem)", { lineHeight: "1.0", letterSpacing: "-0.02em" }],
+        /**
+         * Hero below `lg`. A single clamp cannot serve both cases: the phone
+         * well is `100vw − 40px` while the desktop well is 8/12 of a capped
+         * shell, so a floor generous enough for a 390px phone overflows a
+         * 320px one. Ceilinged at 2.7rem so the widest word ("movement.")
+         * still clears the shell at every width from 320px to 1023px.
+         */
+        megaSm: ["clamp(1.6rem, 7vw, 2.7rem)", { lineHeight: "0.9", letterSpacing: "-0.03em" }],
+        // Section headings, in an 8-column well. Widest word: "disciplines,".
+        giant: ["clamp(1.6rem, 5vw, 4.8rem)", { lineHeight: "0.94", letterSpacing: "-0.025em" }],
+        /**
+         * Feature panels (6-column well) and the story pull quote (full shell).
+         * The ceiling is set by "footwork" in the 6-column well at 1920px; the
+         * floor by "performer" in the pull quote at 320px.
+         */
+        huge: ["clamp(1.65rem, 4vw, 4rem)", { lineHeight: "1.0", letterSpacing: "-0.02em" }],
         big: ["clamp(1.5rem, 3vw, 2.4rem)", { lineHeight: "1.1", letterSpacing: "-0.015em" }],
       },
       letterSpacing: {

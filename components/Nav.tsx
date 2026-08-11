@@ -123,7 +123,7 @@ export default function Nav() {
               aria-controls="overlay-menu"
               aria-label={open ? "Close menu" : "Open menu"}
               className={cn(
-                "flex h-11 items-center gap-2.5 rounded-full border px-5 font-mono text-[0.6875rem] uppercase tracking-label transition-colors",
+                "flex h-11 items-center gap-2.5 rounded-full border px-4 font-mono text-[0.6875rem] uppercase tracking-label transition-colors sm:px-5",
                 open
                   ? "border-paper-50/35 text-paper-50 hover:bg-paper-50 hover:text-char"
                   : "border-char/25 text-char hover:border-char hover:bg-char hover:text-paper-50",

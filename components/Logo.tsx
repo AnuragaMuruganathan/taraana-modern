@@ -16,7 +16,9 @@ export default function Logo({
     <span className={cn("flex items-baseline gap-1.5", className)}>
       <span
         className={cn(
-          "display text-[1.05rem] leading-none tracking-[-0.02em] sm:text-[1.2rem]",
+          // Kept small enough that the logotype and the menu button still fit
+          // side by side inside the header at 320px.
+          "display text-[0.92rem] leading-none tracking-[-0.02em] sm:text-[1.2rem]",
           tone === "light" ? "text-paper-50" : "text-char",
         )}
       >
